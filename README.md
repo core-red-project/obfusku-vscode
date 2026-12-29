@@ -9,7 +9,7 @@
   <em>Language support for Obfusku, the symbolic ritualistic esoteric programming language, directly inside VS Code.</em>
 </p>
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue)
+![Version](https://img.shields.io/badge/version-0.3.0-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 [![CI](https://github.com/core-red-project/obfusku-vscode/workflows/CI/badge.svg)](https://github.com/core-red-project/obfusku-vscode/actions)
 
