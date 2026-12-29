@@ -31,14 +31,14 @@ jobs:
         run: pnpm commitlint --from "origin/${{ github.base_ref }}" --to "${{ github.event.pull_request.head.sha }}"
 
   check:
-    # The extension supports obfusku 1.0.x and 1.1.x (README, "Compatible
-    # versions"); the LSP and CLI tests adapt to the pair installed here.
+    # The extension supports obfusku 1.0.x, 1.1.x, and 2.0.x (README,
+    # "Compatible versions"); the LSP and CLI tests adapt to the pair installed here.
     name: Quality Gate (obfusku ${{ matrix.obfusku }})
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        obfusku: ["1.0.0", "1.1.0"]
+        obfusku: ["1.0.0", "1.1.0", "2.0.0"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install just
@@ -71,5 +71,5 @@ jobs:
       - name: Run quality gate
         run: just check
       - name: Package extension (dry run)
-        if: matrix.obfusku == '1.1.0'
+        if: matrix.obfusku == '2.0.0'
         run: just package
