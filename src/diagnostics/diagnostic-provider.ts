@@ -3,11 +3,18 @@ import { cliInfo } from '../cli/cli-info';
 import { runObfusku } from '../cli/run-cli';
 import { parseDiagnostics, parseJsonDiagnostics } from './parse-diagnostics';
 
+/** Result of running `obfusku check` on a document. */
 export interface RefreshResult {
+  /** `true` when the `obfusku` executable could not be found. */
   notFound: boolean;
+  /** Parsed diagnostics returned by the CLI. */
   diagnostics: vscode.Diagnostic[];
 }
 
+/**
+ * CLI-backed fallback diagnostic collection (`obfusku-check`) used by
+ * `Obfusku: Type Check File` and deferred whenever `obfusku-lsp` is running.
+ */
 export class ObfuskuDiagnostics implements vscode.Disposable {
   private readonly collection = vscode.languages.createDiagnosticCollection('obfusku-check');
   private lspActive: () => boolean = () => false;
@@ -50,10 +57,12 @@ export class ObfuskuDiagnostics implements vscode.Disposable {
     return { notFound: false, diagnostics };
   }
 
+  /** Removes any CLI diagnostics published for `document`. */
   clear(document: vscode.TextDocument): void {
     this.collection.delete(document.uri);
   }
 
+  /** Disposes the underlying diagnostic collection. */
   dispose(): void {
     this.collection.dispose();
   }

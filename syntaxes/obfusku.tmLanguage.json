@@ -32,6 +32,15 @@
       "include": "#bytes-ops"
     },
     {
+      "include": "#hash-ops"
+    },
+    {
+      "include": "#concurrency-ops"
+    },
+    {
+      "include": "#builtin-errors"
+    },
+    {
       "include": "#base-types"
     },
     {
@@ -87,23 +96,23 @@
       "patterns": [
         {
           "name": "constant.numeric.hex.obfusku",
-          "match": "\\b0[xX][0-9A-Fa-f][0-9A-Fa-f_]*\\b"
+          "match": "\\b0[xX][0-9A-Fa-f][0-9A-Fa-f_]*(?:³²|¹²⁸|\\b)"
         },
         {
           "name": "constant.numeric.binary.obfusku",
-          "match": "\\b0[bB][01][01_]*\\b"
+          "match": "\\b0[bB][01][01_]*(?:³²|¹²⁸|\\b)"
         },
         {
           "name": "constant.numeric.octal.obfusku",
-          "match": "\\b0[oO][0-7][0-7_]*\\b"
+          "match": "\\b0[oO][0-7][0-7_]*(?:³²|¹²⁸|\\b)"
         },
         {
           "name": "constant.numeric.real.obfusku",
-          "match": "\\b[0-9][0-9_]*(?:\\.[0-9][0-9_]*(?:[eE][+-]?[0-9]+)?|[eE][+-]?[0-9]+)\\b"
+          "match": "\\b[0-9][0-9_]*(?:\\.[0-9][0-9_]*(?:[eE][+-]?[0-9]+)?|[eE][+-]?[0-9]+)(?:³²|¹²⁸|\\b)"
         },
         {
           "name": "constant.numeric.integer.obfusku",
-          "match": "\\b[0-9][0-9_]*\\b"
+          "match": "\\b[0-9][0-9_]*(?:³²|¹²⁸|\\b)"
         }
       ]
     },
@@ -170,6 +179,22 @@
           "match": "⟡"
         },
         {
+          "name": "keyword.control.loop.obfusku",
+          "match": "[↻∀]"
+        },
+        {
+          "name": "keyword.operator.from.obfusku",
+          "match": "←"
+        },
+        {
+          "name": "keyword.control.interface.obfusku",
+          "match": "⌬"
+        },
+        {
+          "name": "keyword.control.implement.obfusku",
+          "match": "⊨"
+        },
+        {
           "name": "keyword.control.raise.obfusku",
           "match": "☄"
         },
@@ -203,11 +228,19 @@
       "patterns": [
         {
           "name": "support.type.primitive.obfusku",
-          "match": "[⟁⧆⌘○]"
+          "match": "⟁(?:³²|¹²⁸)?|⧆(?:³²|¹²⁸)?|[⌘○]"
         },
         {
           "name": "support.type.bytes.obfusku",
           "match": "⌭(?![#⌷⍪⊠⇋⇌⌕⌘⍕])"
+        },
+        {
+          "name": "support.type.hashmap.obfusku",
+          "match": "⧈(?![⊎⊖⌕⊛⌸⌹])"
+        },
+        {
+          "name": "support.type.concurrency.obfusku",
+          "match": "(?:⋔|≋)(?![⊕↑↓⊖])"
         }
       ]
     },
@@ -215,7 +248,11 @@
       "patterns": [
         {
           "name": "support.function.collection.obfusku",
-          "match": "[⟐⌿⌽⊡⊟⊞#⊙⊕⍪⌷⍳⊠⍋⇋⇌⍬⊎⊖⌕⊛⌸⌹⍭⊌⊝∈⊚⌻]"
+          "match": "[⟐⌿⌽⊡⊟⊞#⊙⊕⍪⌷⍳⊠⍋⇋⇌⍬⊎⊖⌕⊛⌸⌹⍇⍭⊌⊝∈⊚⌻⍷⇶]"
+        },
+        {
+          "name": "support.function.network.obfusku",
+          "match": "[⊶⊸]"
         },
         {
           "name": "support.function.text.obfusku",
@@ -285,11 +322,23 @@
     },
     "host": {
       "name": "support.function.host.obfusku",
-      "match": "⌁[↑↓↯⍰⊕⊖⇄⧉]?[⌬⌥⎈⍉⌂⌭⎙⎚⌖⧗⧖⚀⚁]?"
+      "match": "⌁[↑↓↯⍰⊕⊖⇄⧉⇅]?[⌬⌥⎈⍉⌂⌭⎙⎚⌖⧗⧖⚀⚁⊶⊷⊸⏵]?"
     },
     "bytes-ops": {
       "name": "support.function.bytes.obfusku",
       "match": "⌭[#⌷⍪⊠⇋⇌⌕⌘⍕]"
+    },
+    "hash-ops": {
+      "name": "support.function.hashmap.obfusku",
+      "match": "⧈[⊎⊖⌕⊛⌸⌹]"
+    },
+    "concurrency-ops": {
+      "name": "support.function.concurrency.obfusku",
+      "match": "(?:⋔|≋)[⊕↑↓⊖]"
+    },
+    "builtin-errors": {
+      "name": "support.constant.error.obfusku",
+      "match": "☇[÷⟁⟡∄]?"
     },
     "constructors": {
       "name": "support.constant.constructor.obfusku",

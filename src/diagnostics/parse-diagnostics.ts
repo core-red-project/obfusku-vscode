@@ -8,6 +8,10 @@ const SEVERITY: Record<string, vscode.DiagnosticSeverity> = {
   note: vscode.DiagnosticSeverity.Information,
 };
 
+/**
+ * Parses plain-text `obfusku check` lines (`severity: message (line:col)`)
+ * into zero-based `vscode.Diagnostic` instances.
+ */
 export function parseDiagnostics(output: string): vscode.Diagnostic[] {
   const diagnostics: vscode.Diagnostic[] = [];
   for (const rawLine of output.split('\n')) {

@@ -30,4 +30,4 @@ For security vulnerabilities, see [SECURITY.md](SECURITY.md).
 
 ---
 
-*Obfusku for VS Code is A Core Red Project. Part of the [Sxnnyside Project](https://sxnnysideproject.com).*
+_Obfusku for VS Code is A Core Red Project. Part of the [Sxnnyside Project](https://sxnnysideproject.com)._

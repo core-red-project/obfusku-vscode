@@ -1,6 +1,7 @@
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 
+/** File name that marks the root of an Obfusku Project. */
 export const MANIFEST_FILE_NAME = 'obfusku.toml';
 
 /**
@@ -30,6 +31,7 @@ async function isDirectory(target: string): Promise<boolean> {
   }
 }
 
+/** Returns `true` when `target` exists and is accessible on disk. */
 export async function fileExists(target: string): Promise<boolean> {
   try {
     await fs.access(target);

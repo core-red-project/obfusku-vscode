@@ -13,11 +13,17 @@ interface ObfuskuTaskDefinition extends vscode.TaskDefinition {
   command: ObfuskuTaskCommand;
 }
 
+/**
+ * Provides VS Code `obfusku` tasks (`build`, `run`, `test`) for every
+ * workspace folder containing an `obfusku.toml` manifest.
+ */
 export class ObfuskuTaskProvider implements vscode.TaskProvider {
+  /** VS Code task definition type identifier. */
   static readonly taskType = 'obfusku';
 
   constructor(private readonly diagnostics: vscode.DiagnosticCollection) {}
 
+  /** Discovers `build`, `run`, and (on 1.1+) `test` tasks per Project folder. */
   async provideTasks(): Promise<vscode.Task[]> {
     const folders = vscode.workspace.workspaceFolders ?? [];
     const tasks: vscode.Task[] = [];
@@ -34,6 +40,7 @@ export class ObfuskuTaskProvider implements vscode.TaskProvider {
     return tasks;
   }
 
+  /** Resolves a `tasks.json` entry of type `obfusku` into an executable task. */
   resolveTask(task: vscode.Task): vscode.Task | undefined {
     const definition = task.definition as ObfuskuTaskDefinition;
     const folder = task.scope;

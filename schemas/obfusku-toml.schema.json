@@ -137,6 +137,34 @@
         "exit": {
           "type": "boolean",
           "description": "Process exit (⌁↯)."
+        },
+        "net": {
+          "description": "Networking: false (none), \"client\" (outbound TCP/TLS/HTTP), or \"all\" (also listening ports).",
+          "oneOf": [
+            {
+              "const": false
+            },
+            {
+              "enum": [
+                "client",
+                "all"
+              ]
+            }
+          ]
+        },
+        "run": {
+          "description": "Spawning external programs (⌁⇅⏵): false, true (any), or an array of allowed program names.",
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
         }
       }
     },

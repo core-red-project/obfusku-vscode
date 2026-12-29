@@ -26,6 +26,7 @@ export class ProjectContext implements vscode.Disposable {
     void this.refresh(vscode.window.activeTextEditor);
   }
 
+  /** Returns the Project root for the active `.obk` editor, or `undefined`. */
   getRoot(): string | undefined {
     return this.root;
   }
@@ -43,6 +44,7 @@ export class ProjectContext implements vscode.Disposable {
     );
   }
 
+  /** Disposes editor and document listeners. */
   dispose(): void {
     for (const disposable of this.disposables) {
       disposable.dispose();

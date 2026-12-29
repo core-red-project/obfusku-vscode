@@ -51,6 +51,42 @@
     "prefix": "array",
     "body": ["[${0:elements}]"]
   },
+  "For-each loop": {
+    "prefix": "foreach",
+    "body": ["∀ ${1:item} ← ${2:array} {", "\t${3:body}", "} ${0:∅}"]
+  },
+  "While loop": {
+    "prefix": "loop",
+    "body": ["↻ ${1:condition} {", "\t${2:body}", "} ${0:∅}"]
+  },
+  "Do-while loop": {
+    "prefix": "dowhile",
+    "body": ["↻ {", "\t${1:body}", "} ${2:condition} ${0:∅}"]
+  },
+  "Interface declaration": {
+    "prefix": "interface",
+    "body": ["⌬ ${1:Name} {", "\tλ${2:method}(${3:self}: ${4:Self}): ${0:ReturnType}", "}"]
+  },
+  "Interface implementation": {
+    "prefix": "impl",
+    "body": [
+      "⊨ ${1:Interface} ${2:Type} {",
+      "\tλ${3:method}(${4:self}: ${2:Type}): ${5:ReturnType} → ${0:expr}",
+      "}"
+    ]
+  },
+  "Hash map type": {
+    "prefix": "hashmap",
+    "body": ["⧈ ▷ ${1:Key} ▷ ${0:Value}"]
+  },
+  "Spawn task": {
+    "prefix": "task",
+    "body": ["⋔⊕(λ() → ${0:expr})"]
+  },
+  "Create channel": {
+    "prefix": "channel",
+    "body": ["≋⊕(${0:capacity})"]
+  },
   "Module end marker": {
     "prefix": "endmodule",
     "body": ["❧"]

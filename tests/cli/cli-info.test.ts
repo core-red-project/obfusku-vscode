@@ -18,23 +18,39 @@ describe('parseVersion', () => {
 describe('capabilitiesFor', () => {
   it('1.0.x keeps to the text diagnostics and refuses to format', () => {
     const info = capabilitiesFor({ major: 1, minor: 0, patch: 0 });
-    expect(info).toMatchObject({ supported: true, json: false, safeFormat: false, test: false });
+    expect(info).toMatchObject({
+      supported: true,
+      json: false,
+      safeFormat: false,
+      test: false,
+      v2: false,
+    });
   });
 
   it('1.1.x has JSON diagnostics, a comment-safe formatter and test', () => {
     const info = capabilitiesFor({ major: 1, minor: 1, patch: 0 });
-    expect(info).toMatchObject({ supported: true, json: true, safeFormat: true, test: true });
-  });
-
-  it('a later 1.x keeps every 1.1 feature', () => {
-    expect(capabilitiesFor({ major: 1, minor: 4, patch: 2 })).toMatchObject({
+    expect(info).toMatchObject({
       supported: true,
       json: true,
+      safeFormat: true,
+      test: true,
+      v2: false,
     });
   });
 
-  it('2.x is outside the tested range, 0.x below it', () => {
-    expect(capabilitiesFor({ major: 2, minor: 0, patch: 0 }).supported).toBe(false);
+  it('2.0.x is supported with all 2.0 features', () => {
+    const info = capabilitiesFor({ major: 2, minor: 0, patch: 0 });
+    expect(info).toMatchObject({
+      supported: true,
+      json: true,
+      safeFormat: true,
+      test: true,
+      v2: true,
+    });
+  });
+
+  it('3.x is outside the tested range, 0.x below it', () => {
+    expect(capabilitiesFor({ major: 3, minor: 0, patch: 0 }).supported).toBe(false);
     expect(capabilitiesFor({ major: 0, minor: 9, patch: 0 }).supported).toBe(false);
   });
 });

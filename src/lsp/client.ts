@@ -6,6 +6,10 @@ import {
 } from 'vscode-languageclient/node';
 import { obfuskuLspPath } from '../cli/run-cli';
 
+/**
+ * Creates the `vscode-languageclient` instance that launches `obfusku-lsp`
+ * over stdio for `.obk` files on disk.
+ */
 export function createLanguageClient(): LanguageClient {
   const serverOptions: ServerOptions = {
     command: obfuskuLspPath(),

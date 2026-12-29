@@ -1,6 +1,10 @@
 import * as vscode from 'vscode';
 import { type LanguageClient, State } from 'vscode-languageclient/node';
 
+/**
+ * Status bar indicator reflecting `obfusku-lsp`'s lifecycle state
+ * (starting, running, stopped, or failed to start) and opening its log on click.
+ */
 export class ObfuskuLspStatusBar implements vscode.Disposable {
   private readonly item = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
   private readonly disposables: vscode.Disposable[] = [];
@@ -15,6 +19,7 @@ export class ObfuskuLspStatusBar implements vscode.Disposable {
     this.item.show();
   }
 
+  /** Marks the status bar item as failed when `obfusku-lsp` cannot be started. */
   showFailed(): void {
     this.item.text = '$(warning) Obfusku LSP';
     this.item.tooltip =
@@ -43,6 +48,7 @@ export class ObfuskuLspStatusBar implements vscode.Disposable {
     }
   }
 
+  /** Disposes the status bar item and state listeners. */
   dispose(): void {
     for (const disposable of this.disposables) {
       disposable.dispose();

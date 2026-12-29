@@ -26,35 +26,48 @@ This extension closes that gap: it never reimplements any of Obfusku's language 
 ## Key Features
 
 ### Syntax Highlighting
+
 A TextMate grammar built directly from `spec/CONCRETE_SYMBOLIC_GRAMMAR.md`'s glyph table — binders (`≔ ˚ ⚙︎`), control (`⟡ ☄ ☊`), base types, pattern/match syntax, and every operator at its correct precedence group.
 
-### Live Diagnostics
-`obfusku-lsp` runs as a real language server, pushing type errors, parse errors, and warnings as you type — against the unsaved buffer, not just on save.
+### Live Diagnostics & Language Intelligence
+
+`obfusku-lsp` runs as a real language server, pushing type errors, parse errors, and warnings as you type (including real positions in imported modules), and providing formatting, hover types, go-to-definition (including `⟲` imports), find all references, rename, completion, inlay hints, semantic highlighting, folding, document symbols (Outline), and workspace symbols.
 
 ### Formatting
-Formats the current buffer through `obfusku fmt`, no save required first.
+
+Formats the current buffer directly through `obfusku-lsp` (`textDocument/formatting`), preserving comments with no save or temporary file required.
 
 ### Project Support
+
 Recognizes `obfusku.toml` (`spec/adr/ADR-017`/`018`/`020`) the same way the CLI does — walking upward from the active file:
+
 - `Obfusku: Build Project` and its editor-title icon appear only when the active file sits inside a Project.
 - Build/Run tasks (`Terminal: Run Task` → `obfusku`) for every workspace folder with a manifest, with errors and warnings attributed to the Project's entry file and surfaced in the Problems panel.
+- **Test Explorer**: Discovers `tests/**/*.obk` (and `[test] include` globs) in Projects and runs them via `obfusku test --json` (2.0+).
 - Schema-backed completion for `obfusku.toml` when the [Even Better TOML](https://marketplace.visualstudio.com/items?itemName=tamasfe.even-better-toml) extension is installed.
 
 ### Commands
 
-| Command | What it does |
-|---|---|
-| `Obfusku: Run File` | Runs the active file with `obfusku run` and shows output |
-| `Obfusku: Type Check File` | Runs `obfusku check` and refreshes diagnostics |
-| `Obfusku: Format File` | Formats the active file |
-| `Obfusku: Open REPL` | Opens an integrated terminal running `obfusku repl` |
-| `Obfusku: Build Project` | Runs `obfusku build` (only shown inside a Project) |
-| `Obfusku: Show Language Server Output` | Opens the `obfusku-lsp` output channel |
+| Command                                | What it does                                                  |
+| -------------------------------------- | ------------------------------------------------------------- |
+| `Obfusku: Run File`                    | Runs the active file with `obfusku run` and shows output      |
+| `Obfusku: Type Check File`             | Runs `obfusku check` and refreshes diagnostics                |
+| `Obfusku: Format File`                 | Formats the active file                                       |
+| `Obfusku: Open REPL`                   | Opens an integrated terminal running `obfusku repl`           |
+| `Obfusku: Build Project`               | Runs `obfusku build` (only shown inside a Project)            |
+| `Obfusku: Bundle Executable`           | Runs `obfusku bundle` to build a standalone executable        |
+| `Obfusku: Fetch Dependencies`          | Runs `obfusku fetch` to pin and download Project dependencies |
+| `Obfusku: Run Project Tests`           | Runs `obfusku test` (only shown inside a Project)             |
+| `Obfusku: Profile File`                | Runs `obfusku profile` (2.0+) and shows the report            |
+| `Obfusku: Debug File`                  | Opens an integrated terminal running `obfusku debug` (2.0+)   |
+| `Obfusku: Show Language Server Output` | Opens the `obfusku-lsp` output channel                        |
 
 ### Status Bar
+
 Shows whether `obfusku-lsp` is running, starting, or failed to start — click it to jump straight to the server's own log.
 
 ### Snippets
+
 Functions, bindings, type declarations (sum/record/tuple), `match`, conditionals, `raise`/`catch`, and imports.
 
 ---
@@ -78,28 +91,29 @@ If they live somewhere else, point to them explicitly:
 
 ## Compatible versions
 
-The extension reads `obfusku --version` and enables only what that CLI can do. Tested against 1.0.0 and 1.1.0.
+The extension reads `obfusku --version` and enables only what that CLI can do. Tested against 1.0.0, 1.1.0, and 2.0.0.
 
-| Feature | 1.0.x | 1.1.x |
-|---|---|---|
-| Live diagnostics (`obfusku-lsp`) | yes | yes |
-| Error in an imported module | drawn on the importing file at the imported file's line | pinned to line 1 with an "in an imported module" prefix |
-| Closing a file | its diagnostics stay in Problems | cleared |
-| Buffer not on disk yet | `could not read '<path>'` | checked against its directory |
-| `Type Check File`, Run, Build, REPL | yes (text output) | yes (JSON output) |
-| `Format File` | **disabled**: the 1.0 formatter deletes comments | yes |
-| `Run Project Tests` and the `test` task | no | yes |
-| Manifest format 2 (`[capabilities]`, `[dependencies]`…) | no | yes |
+| Feature                                                 | 1.0.x                                                   | 1.1.x … 2.0.x                                           |
+| ------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
+| Live diagnostics (`obfusku-lsp`)                        | yes                                                     | yes                                                     |
+| Error in an imported module                             | drawn on the importing file at the imported file's line | pinned to line 1 with an "in an imported module" prefix |
+| Closing a file                                          | its diagnostics stay in Problems                        | cleared                                                 |
+| Buffer not on disk yet                                  | `could not read '<path>'`                               | checked against its directory                           |
+| `Type Check File`, Run, Build, REPL                     | yes (text output)                                       | yes (JSON output)                                       |
+| `Format File`                                           | **disabled**: the 1.0 formatter deletes comments        | yes                                                     |
+| `Run Project Tests`, `Bundle`, `Fetch`, `test` task     | no                                                      | yes                                                     |
+| Manifest format 2 (`[capabilities]`, `[dependencies]`…) | no                                                      | yes (2.0 adds `net` and `run` capabilities)             |
+| `Profile File` and `Debug File`                         | no                                                      | 2.0+                                                    |
 
 The `obfusku-lsp` rows come from running the real server (`tests/lsp`, selectable with `OBFUSKU_LSP_PATH` and `OBFUSKU_PATH`); the extension cannot correct what a 1.0 server publishes.
 
-A 1.0.x CLI shows a notice once. Anything from 2.0 on is outside the tested range and also notices once; 1.x releases after 1.1 keep every 1.1 feature. Keep `obfusku` and `obfusku-lsp` on the same version.
+A 1.0.x CLI shows a notice once. Anything from 3.0 on is outside the tested range and also notices once; 1.1+ and 2.x releases keep all earlier features. Keep `obfusku` and `obfusku-lsp` on the same version.
 
 ## Settings
 
-| Setting | Default | Description |
-|---|---|---|
-| `obfusku.path` | `"obfusku"` | Path to the `obfusku` CLI executable |
+| Setting           | Default         | Description                                          |
+| ----------------- | --------------- | ---------------------------------------------------- |
+| `obfusku.path`    | `"obfusku"`     | Path to the `obfusku` CLI executable                 |
 | `obfusku.lspPath` | `"obfusku-lsp"` | Path to the `obfusku-lsp` language server executable |
 
 ---
@@ -108,8 +122,6 @@ A 1.0.x CLI shows a notice once. Anything from 2.0 on is outside the tested rang
 
 - With obfusku 1.0.x a brand-new file that is not on disk yet is reported as unreadable until it
   is saved once; 1.1 checks it against its directory.
-- No hover, go-to-definition, or completion yet — `obfusku-lsp` currently implements
-  `textDocument/publishDiagnostics` only.
 - Build/Run tasks don't use a declarative `problemMatcher`: the CLI's plain-text
   diagnostic lines (`error: message (line:col)`) never include a filename, so a
   regex-based matcher has nothing to key on. Instead, the task provider resolves

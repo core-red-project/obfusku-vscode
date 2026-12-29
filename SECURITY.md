@@ -49,4 +49,4 @@ For ecosystem-wide security concerns, use the email above.
 
 ---
 
-*Obfusku for VS Code is A Core Red Project. Part of the [Sxnnyside Project](https://sxnnysideproject.com).*
+_Obfusku for VS Code is A Core Red Project. Part of the [Sxnnyside Project](https://sxnnysideproject.com)._

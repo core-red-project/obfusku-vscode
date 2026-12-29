@@ -18,6 +18,7 @@ This document covers how to work with the project as a contributor.
 Open a [GitHub Issue](https://github.com/core-red-project/obfusku-vscode/issues/new/choose) using the bug report template.
 
 Include:
+
 - What you expected to happen
 - What actually happened
 - Steps to reproduce
@@ -84,16 +85,16 @@ This project uses [Conventional Commits](https://www.conventionalcommits.org/en/
 
 Accepted types:
 
-| Type       | Use for                                          |
-|------------|---------------------------------------------------|
-| `feat`     | New functionality                                |
-| `fix`      | Bug fixes                                        |
-| `docs`     | Documentation only                               |
-| `style`    | Formatting, whitespace — no logic changes        |
-| `refactor` | Code restructure without behavior change         |
-| `test`     | Adding or updating tests                         |
-| `chore`    | Build process, tooling, dependencies             |
-| `perf`     | Performance improvements                         |
+| Type       | Use for                                   |
+| ---------- | ----------------------------------------- |
+| `feat`     | New functionality                         |
+| `fix`      | Bug fixes                                 |
+| `docs`     | Documentation only                        |
+| `style`    | Formatting, whitespace — no logic changes |
+| `refactor` | Code restructure without behavior change  |
+| `test`     | Adding or updating tests                  |
+| `chore`    | Build process, tooling, dependencies      |
+| `perf`     | Performance improvements                  |
 
 Examples:
 
@@ -114,4 +115,4 @@ If something in the codebase is unclear, open an issue with the `question` label
 
 ---
 
-*Obfusku for VS Code is A Core Red Project. Part of the [Sxnnyside Project](https://sxnnysideproject.com).*
+_Obfusku for VS Code is A Core Red Project. Part of the [Sxnnyside Project](https://sxnnysideproject.com)._

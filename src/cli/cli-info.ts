@@ -1,9 +1,11 @@
 import { obfuskuPath, runObfusku } from './run-cli';
 
-/** Oldest and first-unsupported major of the CLI this extension is tested against. */
+/** Oldest supported `obfusku` CLI version and first unsupported major version. */
 export const MIN_SUPPORTED = '1.0.0';
-export const NEXT_UNSUPPORTED_MAJOR = 2;
+/** First major version newer than the tested range. */
+export const NEXT_UNSUPPORTED_MAJOR = 3;
 
+/** Parsed semantic version triple from `obfusku --version`. */
 export interface CliVersion {
   major: number;
   minor: number;
@@ -21,8 +23,11 @@ export interface CliInfo extends CliVersion {
   safeFormat: boolean;
   /** `obfusku test`. */
   test: boolean;
+  /** `obfusku profile` and `obfusku debug` (added in 2.0). */
+  v2: boolean;
 }
 
+/** Parses a `major.minor.patch` version from `obfusku --version` output. */
 export function parseVersion(text: string): CliVersion | undefined {
   const match = /(\d+)\.(\d+)\.(\d+)/.exec(text);
   if (!match) {
@@ -35,6 +40,7 @@ function atLeast(v: CliVersion, major: number, minor: number): boolean {
   return v.major > major || (v.major === major && v.minor >= minor);
 }
 
+/** Derives the extension's feature flags for a parsed `CliVersion`. */
 export function capabilitiesFor(v: CliVersion): CliInfo {
   const modern = atLeast(v, 1, 1);
   return {
@@ -44,6 +50,7 @@ export function capabilitiesFor(v: CliVersion): CliInfo {
     json: modern,
     safeFormat: modern,
     test: modern,
+    v2: atLeast(v, 2, 0),
   };
 }
 
@@ -72,6 +79,7 @@ export async function cliInfo(): Promise<CliInfo | undefined> {
   return info;
 }
 
+/** Clears the cached CLI version/capabilities so the next call re-probes `obfusku --version`. */
 export function resetCliInfo(): void {
   cache.clear();
 }

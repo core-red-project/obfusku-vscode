@@ -32,7 +32,7 @@
     "hindley-milner"
   ],
   "engines": {
-    "vscode": "^1.85.0"
+    "vscode": "^1.91.0"
   },
   "categories": [
     "Programming Languages"
@@ -120,6 +120,26 @@
         "icon": "$(package)"
       },
       {
+        "command": "obfusku.bundle",
+        "title": "Obfusku: Bundle Executable",
+        "icon": "$(file-zip)"
+      },
+      {
+        "command": "obfusku.fetch",
+        "title": "Obfusku: Fetch Dependencies",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "obfusku.profile",
+        "title": "Obfusku: Profile File",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "obfusku.debug",
+        "title": "Obfusku: Debug File",
+        "icon": "$(debug-alt)"
+      },
+      {
         "command": "obfusku.showLspOutput",
         "title": "Obfusku: Show Language Server Output"
       }
@@ -145,6 +165,14 @@
       "commandPalette": [
         {
           "command": "obfusku.build",
+          "when": "obfusku.hasProject"
+        },
+        {
+          "command": "obfusku.bundle",
+          "when": "obfusku.hasProject"
+        },
+        {
+          "command": "obfusku.fetch",
           "when": "obfusku.hasProject"
         },
         {
@@ -191,20 +219,20 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.15",
-    "@commitlint/cli": "^21.2.3",
-    "@commitlint/config-conventional": "^21.2.3",
+    "@biomejs/biome": "^2.6.12",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@types/node": "^22.20.5",
-    "@types/vscode": "^1.85.0",
-    "@vscode/vsce": "^4.0.0",
+    "@types/vscode": "^1.91.0",
+    "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
     "husky": "^9.1.7",
-    "typescript": "^7.0.2",
-    "vitest": "^5.0.4"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "smol-toml": "^1.9.1",
-    "vscode-languageclient": "^10.1.2"
+    "vscode-languageclient": "^12.0.0"
   },
   "overrides": {
     "fdir": {

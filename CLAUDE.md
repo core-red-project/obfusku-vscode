@@ -1,6 +1,7 @@
 # Obfusku for VS Code — CLAUDE.md
 
 ## Repository Overview
+
 `obfusku-vscode` is a single-package TypeScript project (Node.js, VS Code extension host). It is Monolithic — one publishable unit, no workspace tooling.
 
 ---
@@ -11,21 +12,21 @@ Language support for [Obfusku](https://github.com/core-red-project/obfusku) insi
 
 ## Where things go
 
-| Kind | Location |
-| --- | --- |
-| Activation entry point | `src/extension.ts` |
-| CLI wrapper | `src/cli/run-cli.ts` |
-| LSP client | `src/lsp/client.ts` |
-| LSP status bar indicator | `src/lsp/status-bar.ts` |
-| Diagnostic parsing & CLI fallback collection | `src/diagnostics/` |
-| Document formatting provider | `src/formatting/` |
-| Project discovery & context | `src/project/` |
-| Task provider for build & run | `src/tasks/` |
-| Commands | `src/commands/` |
-| TextMate grammar | `syntaxes/obfusku.tmLanguage.json` |
-| Project manifest JSON schema | `schemas/obfusku-toml.schema.json` |
-| Snippets | `snippets/obfusku.json` |
-| Tests (mirroring src/ path for path) | `tests/` |
+| Kind                                         | Location                           |
+| -------------------------------------------- | ---------------------------------- |
+| Activation entry point                       | `src/extension.ts`                 |
+| CLI wrapper                                  | `src/cli/run-cli.ts`               |
+| LSP client                                   | `src/lsp/client.ts`                |
+| LSP status bar indicator                     | `src/lsp/status-bar.ts`            |
+| Diagnostic parsing & CLI fallback collection | `src/diagnostics/`                 |
+| Project discovery & context                  | `src/project/`                     |
+| Task provider for build & run                | `src/tasks/`                       |
+| Test Explorer controller                     | `src/testing/`                     |
+| Commands                                     | `src/commands/`                    |
+| TextMate grammar                             | `syntaxes/obfusku.tmLanguage.json` |
+| Project manifest JSON schema                 | `schemas/obfusku-toml.schema.json` |
+| Snippets                                     | `snippets/obfusku.json`            |
+| Tests (mirroring src/ path for path)         | `tests/`                           |
 
 ---
 

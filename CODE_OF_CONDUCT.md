@@ -47,4 +47,4 @@ This Code of Conduct applies to all project spaces: issues, pull requests, commi
 
 ---
 
-*Obfusku for VS Code is A Core Red Project. Part of the [Sxnnyside Project](https://sxnnysideproject.com).*
+_Obfusku for VS Code is A Core Red Project. Part of the [Sxnnyside Project](https://sxnnysideproject.com)._

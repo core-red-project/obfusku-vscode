@@ -30,6 +30,22 @@ function reportCliMissing(result: { notFound: boolean }): boolean {
   return result.notFound;
 }
 
+function showCliOutput(
+  output: vscode.OutputChannel,
+  result: { stdout: string; stderr: string },
+): void {
+  output.clear();
+  output.show(true);
+  output.append(result.stdout);
+  if (result.stderr) {
+    output.append(result.stderr);
+  }
+}
+
+/**
+ * Registers all `obfusku.*` editor, project, profiler, and debugger commands
+ * and connects their output to the shared `Obfusku` output channel.
+ */
 export function registerCommands(
   context: vscode.ExtensionContext,
   diagnostics: ObfuskuDiagnostics,
@@ -87,37 +103,15 @@ export function registerCommands(
     }),
   );
 
-  context.subscriptions.push(
-    vscode.commands.registerCommand('obfusku.build', async () => {
-      const root = projectContext.getRoot();
-      if (!root) {
-        vscode.window.showWarningMessage(
-          'Obfusku: active file is not inside a Project (no obfusku.toml found).',
-        );
-        return;
-      }
-      const result = await runObfusku(['build', root]);
-      if (reportCliMissing(result)) {
-        return;
-      }
-      output.clear();
-      output.show(true);
-      output.append(result.stdout);
-      if (result.stderr) {
-        output.append(result.stderr);
-      }
-    }),
-  );
-
-  context.subscriptions.push(
-    vscode.commands.registerCommand('obfusku.test', async () => {
-      const root = projectContext.getRoot();
-      if (!root) {
-        vscode.window.showWarningMessage(
-          'Obfusku: active file is not inside a Project (no obfusku.toml found).',
-        );
-        return;
-      }
+  const runProjectCommand = async (subcommand: string, requireTest = false) => {
+    const root = projectContext.getRoot();
+    if (!root) {
+      vscode.window.showWarningMessage(
+        'Obfusku: active file is not inside a Project (no obfusku.toml found).',
+      );
+      return;
+    }
+    if (requireTest) {
       const info = await cliInfo();
       if (!info) {
         reportCliMissing({ notFound: true });
@@ -125,17 +119,81 @@ export function registerCommands(
       }
       if (!info.test) {
         vscode.window.showWarningMessage(
-          `Obfusku: 'test' needs obfusku 1.1 or newer (found ${info.version}).`,
+          `Obfusku: '${subcommand}' needs obfusku 1.1 or newer (found ${info.version}).`,
         );
         return;
       }
-      const result = await runObfusku(['test', root]);
-      output.clear();
-      output.show(true);
-      output.append(result.stdout);
-      if (result.stderr) {
-        output.append(result.stderr);
+    }
+    const result = await runObfusku([subcommand, root]);
+    if (reportCliMissing(result)) {
+      return;
+    }
+    showCliOutput(output, result);
+  };
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand('obfusku.build', () => runProjectCommand('build')),
+  );
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand('obfusku.bundle', () => runProjectCommand('bundle', true)),
+  );
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand('obfusku.fetch', () => runProjectCommand('fetch', true)),
+  );
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand('obfusku.test', () => runProjectCommand('test', true)),
+  );
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand('obfusku.profile', async () => {
+      const document = await activeObfuskuFile();
+      if (!document) {
+        return;
       }
+      const info = await cliInfo();
+      if (!info) {
+        reportCliMissing({ notFound: true });
+        return;
+      }
+      if (!info.v2) {
+        vscode.window.showWarningMessage(
+          `Obfusku: 'profile' needs obfusku 2.0 or newer (found ${info.version}).`,
+        );
+        return;
+      }
+      const result = await runObfusku(['profile', document.uri.fsPath]);
+      if (reportCliMissing(result)) {
+        return;
+      }
+      showCliOutput(output, result);
+    }),
+  );
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand('obfusku.debug', async () => {
+      const document = await activeObfuskuFile();
+      if (!document) {
+        return;
+      }
+      const info = await cliInfo();
+      if (!info) {
+        reportCliMissing({ notFound: true });
+        return;
+      }
+      if (!info.v2) {
+        vscode.window.showWarningMessage(
+          `Obfusku: 'debug' needs obfusku 2.0 or newer (found ${info.version}).`,
+        );
+        return;
+      }
+      const terminal =
+        vscode.window.terminals.find((t) => t.name === 'Obfusku Debug') ??
+        vscode.window.createTerminal('Obfusku Debug');
+      terminal.show();
+      terminal.sendText(`"${obfuskuPath()}" debug "${document.uri.fsPath}"`);
     }),
   );
 
